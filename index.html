@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="TasteBite - Where Every Bite Tells a Story. Experience exquisite continental & local cuisine crafted by expert chefs.">
+  <title>TasteBite | Modern Restaurant & Bistro</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fef7f0;
+      color: #2d2a24;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Color Palette: deep red, orange, cream, dark accents */
+    :root {
+      --deep-red: #a51c2c;
+      --burnt-orange: #e67e22;
+      --warm-cream: #fff4e6;
+      --dark-charcoal: #2c2a29;
+      --golden-accent: #d4af37;
+      --light-bg: #fef2e6;
+      --shadow-md: 0 20px 35px -12px rgba(0,0,0,0.15);
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Global Styles */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    h1, h2, h3, .logo-font {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: var(--burnt-orange);
+      border-radius: 4px;
+    }
+    .section-subhead {
+      color: #5a4a3a;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+      max-width: 650px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: var(--deep-red);
+      color: white;
+      box-shadow: 0 8px 18px rgba(165,28,44,0.3);
+    }
+    .btn-primary:hover {
+      background: #8a1725;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px rgba(165,28,44,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--deep-red);
+      color: var(--deep-red);
+    }
+    .btn-outline:hover {
+      background: var(--deep-red);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Sticky Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 245, 235, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      padding: 1rem 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--deep-red);
+    }
+    .logo span {
+      color: var(--burnt-orange);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c2a29;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--deep-red);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    /* Hero fullscreen */
+    .hero {
+      height: 90vh;
+      min-height: 600px;
+      background: linear-gradient(107deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 100%), url('https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 700px;
+      color: white;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-size: 4.2rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Featured dishes grid */
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .dish-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .dish-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-md);
+    }
+    .dish-img {
+      height: 240px;
+      overflow: hidden;
+    }
+    .dish-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .dish-card:hover .dish-img img {
+      transform: scale(1.08);
+    }
+    .dish-info {
+      padding: 1.5rem;
+    }
+    .dish-info h3 {
+      font-size: 1.5rem;
+    }
+
+    /* Why choose us */
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 3rem 0;
+    }
+    .feature {
+      flex: 1;
+      text-align: center;
+      background: white;
+      padding: 2rem;
+      border-radius: 2rem;
+      transition: 0.2s;
+    }
+    .feature i {
+      font-size: 2.8rem;
+      color: var(--deep-red);
+      margin-bottom: 1rem;
+    }
+
+    /* Testimonials carousel style */
+    .testimonial-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 2rem;
+      padding: 1rem 0.2rem;
+    }
+    .testimonial-card {
+      min-width: 300px;
+      flex: 1;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      scroll-snap-align: start;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .rating {
+      color: var(--golden-accent);
+      margin-bottom: 1rem;
+    }
+
+    /* instagram gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* menu tabs */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #f0e0d0;
+      padding-bottom: 1rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--deep-red);
+      color: white;
+    }
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+    .menu-item {
+      display: flex;
+      gap: 1rem;
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      align-items: center;
+      transition: 0.2s;
+    }
+    .menu-item-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 1rem;
+      object-fit: cover;
+    }
+    .menu-item-detail {
+      flex: 1;
+    }
+    .price {
+      font-weight: 700;
+      color: var(--deep-red);
+    }
+
+    /* reservation form */
+    .reserve-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .form-col {
+      flex: 2;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 0.5rem 0 1.2rem;
+      border: 1px solid #e2cfbc;
+      border-radius: 1.2rem;
+      font-family: inherit;
+    }
+    .availability-badge {
+      background: #e9f7ef;
+      color: #2e7d32;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    /* floating button */
+    .float-reserve {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--deep-red);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 60px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      z-index: 99;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .whatsapp-order {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+      z-index: 99;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background: #1e1b18;
+      color: #ccc;
+      padding: 3rem 0 2rem;
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fff4ec;
+        padding: 1rem;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 0 1.2rem;
+      }
+      .float-reserve {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">Taste<span>Bite</span></div>
+    <div class="mobile-menu" id="mobileMenuBtn">
+      <i class="fas fa-utensils"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#menu" class="nav-link">Menu</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#reservation" class="nav-link">Reservation</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-content">
+    <h1>Where Every Bite Tells a Story.</h1>
+    <p>Fresh ingredients, bold flavors, and unforgettable moments. Savor the finest continental & local cuisine.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-primary"><i class="fas fa-utensils"></i> View Menu</a>
+      <a href="#reservation" class="btn btn-outline"><i class="fas fa-calendar-alt"></i> Reserve a Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Dishes -->
+<section>
+  <div class="container">
+    <h2>Signature Bites</h2>
+    <div class="section-subhead">Chef’s curated favorites that define our passion.</div>
+    <div class="dishes-grid">
+      <div class="dish-card"><div class="dish-img"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Grilled Salmon"></div><div class="dish-info"><h3>Herb-Crusted Salmon</h3><p>Norwegian salmon, citrus glaze, seasonal vegetables.</p><span class="price">$28</span></div></div>
+      <div class="dish-card"><div class="dish-img"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Truffle Pasta"></div><div class="dish-info"><h3>Truffle Mushroom Risotto</h3><p>Creamy arborio, wild mushrooms, parmesan crisp.</p><span class="price">$24</span></div></div>
+      <div class="dish-card"><div class="dish-img"><img src="https://images.pexels.com/photos/2983098/pexels-photo-2983098.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Local Delight"></div><div class="dish-info"><h3>Spiced Local Lamb</h3><p>Slow-cooked lamb, aromatic spices, herb yogurt.</p><span class="price">$32</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section style="background: var(--light-bg);">
+  <div class="container">
+    <h2>Why Choose TasteBite</h2>
+    <div class="features-grid">
+      <div class="feature"><i class="fas fa-leaf"></i><h3>Fresh Ingredients</h3><p>Farm-to-table daily sourcing.</p></div>
+      <div class="feature"><i class="fas fa-chef-hat"></i><h3>Expert Chefs</h3><p>World-class culinary team.</p></div>
+      <div class="feature"><i class="fas fa-clock"></i><h3>Fast Service</h3><p>Prompt & warm hospitality.</p></div>
+      <div class="feature"><i class="fas fa-couch"></i><h3>Cozy Ambience</h3><p>Elegant, relaxed atmosphere.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials carousel + Opening hours preview -->
+<section>
+  <div class="container">
+    <h2>Guest Love</h2>
+    <div class="testimonial-slider">
+      <div class="testimonial-card"><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Absolutely divine! The fusion of local spices with continental style is genius."</p><h4>- Priya M.</h4></div>
+      <div class="testimonial-card"><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"Best dining experience in years. The dessert selection is a dream."</p><h4>- James K.</h4></div>
+      <div class="testimonial-card"><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Cozy ambiance, incredible staff and flavors that transport you."</p><h4>- Elena & family</h4></div>
+    </div>
+    <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+      <div><i class="fas fa-clock"></i> <strong>Opening Hours</strong><br>Mon-Fri: 12pm - 11pm<br>Sat-Sun: 11am - 12am</div>
+      <div><i class="fas fa-map-marker-alt"></i> <strong>Location</strong><br>123 Flavor Street, Downtown Foodie District</div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram Gallery -->
+<section style="background: #fffaf5;">
+  <div class="container">
+    <h2>@TasteBite Kitchen</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=400" alt="dish1"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400" alt="dish2"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=400" alt="interior"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=400" alt="pasta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU PAGE with Tabs -->
+<section id="menu">
+  <div class="container">
+    <h2>Our Culinary Journey</h2>
+    <div class="menu-tabs" id="menuTabs">
+      <button class="tab-btn active" data-category="starters">Starters</button>
+      <button class="tab-btn" data-category="mains">Main Courses</button>
+      <button class="tab-btn" data-category="desserts">Desserts</button>
+      <button class="tab-btn" data-category="drinks">Drinks</button>
+    </div>
+    <div id="menuItemsContainer" class="menu-items">
+      <!-- dynamic menu injected via JS -->
+    </div>
+  </div>
+</section>
+
+<!-- About Page (story + chef) -->
+<section id="about">
+  <div class="container">
+    <h2>The TasteBite Story</h2>
+    <p style="max-width: 800px; margin-bottom: 2rem;">Born from a passion to bridge global flavors with local soul, TasteBite opened its doors in 2019. Our kitchen celebrates authenticity, creativity, and the joy of sharing a meal. Every dish tells a tale of heritage and innovation.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem;">
+      <div style="flex:1; background: white; border-radius: 2rem; padding: 1.5rem;"><h3><i class="fas fa-heart" style="color: var(--deep-red);"></i> Mission</h3><p>To craft memorable dining moments using sustainable, high-quality ingredients.</p></div>
+      <div style="flex:1; background: white; border-radius: 2rem; padding: 1.5rem;"><h3><i class="fas fa-globe"></i> Values</h3><p>Inclusivity, flavor innovation, warmth & consistency.</p></div>
+    </div>
+    <h3>Meet Executive Chef</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+      <img src="https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=300" style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover;" alt="Chef">
+      <div><strong>Chef Marco Velasquez</strong><br>25+ years of international culinary excellence. Michelin-star background, now bringing global street-smart elegance to TasteBite.</div>
+    </div>
+    <div class="gallery-grid" style="margin-top: 2rem;"><div class="gallery-item"><img src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=600" alt="ambiance"></div><div class="gallery-item"><img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=600" alt="restaurant interior"></div></div>
+  </div>
+</section>
+
+<!-- Reservation Page + Form -->
+<section id="reservation">
+  <div class="container">
+    <h2>Reserve Your Table</h2>
+    <div class="reserve-grid">
+      <div class="form-col">
+        <form id="reserveForm">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="tel" placeholder="Phone Number">
+          <input type="date" id="reserveDate" required>
+          <input type="time" id="reserveTime" required>
+          <select><option>1 Guest</option><option>2 Guests</option><option>3-4 Guests</option><option>5-6 Guests</option><option>7+ Guests</option></select>
+          <button type="submit" class="btn btn-primary" style="width:100%">Book a Table <i class="fas fa-check-circle"></i></button>
+          <div class="availability-badge" id="availabilityMsg"><i class="fas fa-info-circle"></i> Real-time slots available</div>
+        </form>
+      </div>
+      <div style="flex:1"><iframe width="100%" height="240" style="border-radius:1rem;" loading="lazy" src="https://maps.google.com/maps?q=123%20Flavor%20Street%20Downtown&t=&z=14&output=embed"></iframe><p><i class="fas fa-phone-alt"></i> +1 (555) 789-2345<br><i class="fas fa-envelope"></i> hello@tastebite.com</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Page section (additional) -->
+<section id="contact">
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      <div><h3>📍 Address</h3><p>123 Flavor Street, Downtown, Foodie District, NY 10001</p><h3>🕒 Opening Hours</h3><p>Mon-Thu: 12pm-10:30pm, Fri-Sun: 11am-11:30pm</p><div class="social-icons"><a href="#"><i class="fab fa-instagram fa-2x" style="color:var(--deep-red); margin-right:1rem;"></i></a><a href="#"><i class="fab fa-facebook fa-2x"></i></a></div></div>
+      <div><h3>Quick WhatsApp Order</h3><p>Order for pickup or delivery via chat.</p><a href="https://wa.me/15557892345?text=Hello%20TasteBite%2C%20I'd%20like%20to%20place%20an%20order" class="btn btn-primary" style="background:#25D366; border:none;"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      <div><div class="logo" style="color:white;">Taste<span>Bite</span></div><p>Savor every moment.</p></div>
+      <div><h4>Quick Links</h4><a href="#home" style="color:#ccc;">Home</a> | <a href="#menu" style="color:#ccc;">Menu</a> | <a href="#reservation" style="color:#ccc;">Reserve</a></div>
+      <div><h4>Newsletter</h4><div><input type="email" id="newsEmail" placeholder="Your email"><button id="subscribeBtn" style="background:var(--deep-red); border:none; color:white; border-radius:40px; padding:0.5rem 1rem;">Subscribe</button></div></div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">&copy; 2025 TasteBite — Where Every Bite Tells a Story.</div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a href="#reservation" class="float-reserve"><i class="fas fa-chair"></i> Reserve Table</a>
+<a href="https://wa.me/15557892345?text=I'd%20like%20to%20order%20or%20inquire" class="whatsapp-order"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navLinksEl = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => { navLinksEl.classList.toggle('active'); });
+
+  // ---------- MENU DATA ----------
+  const menuData = {
+    starters: [
+      { name: "Garlic Butter Shrimp", desc: "Succulent prawns, chili flakes, toasted bread", price: "$14", img: "https://images.pexels.com/photos/1063431/pexels-photo-1063431.jpeg?auto=compress&cs=tinysrgb&w=200" },
+      { name: "Truffle Fries", desc: "Parmesan, rosemary aioli", price: "$9", img: "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=200" }
+    ],
+    mains: [
+      { name: "Grilled Ribeye Steak", desc: "Aged beef, roasted veggies, red wine reduction", price: "$42", img: "https://images.pexels.com/photos/675951/pexels-photo-675951.jpeg?auto=compress&cs=tinysrgb&w=200" },
+      { name: "Seafood Paella", desc: "Mussels, clams, saffron rice", price: "$36", img: "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=200" }
+    ],
+    desserts: [
+      { name: "Molten Chocolate Lava", desc: "Vanilla gelato, berry coulis", price: "$12", img: "https://images.pexels.com/photos/3026804/pexels-photo-3026804.jpeg?auto=compress&cs=tinysrgb&w=200" },
+      { name: "Mango Sticky Rice", desc: "Coconut cream, sesame", price: "$10", img: "https://images.pexels.com/photos/2968843/pexels-photo-2968843.jpeg?auto=compress&cs=tinysrgb&w=200" }
+    ],
+    drinks: [
+      { name: "Signature Mojito", desc: "Fresh mint, lime, rum", price: "$12", img: "https://images.pexels.com/photos/3323682/pexels-photo-3323682.jpeg?auto=compress&cs=tinysrgb&w=200" },
+      { name: "Espresso Martini", desc: "Vodka, coffee liqueur", price: "$14", img: "https://images.pexels.com/photos/2946565/pexels-photo-2946565.jpeg?auto=compress&cs=tinysrgb&w=200" }
+    ]
+  };
+
+  function renderMenu(category) {
+    const items = menuData[category];
+    const container = document.getElementById('menuItemsContainer');
+    if(!container) return;
+    container.innerHTML = items.map(item => `
+      <div class="menu-item">
+        <img class="menu-item-img" src="${item.img}" alt="${item.name}" loading="lazy">
+        <div class="menu-item-detail"><h4>${item.name}</h4><p>${item.desc}</p><span class="price">${item.price}</span></div>
+      </div>
+    `).join('');
+  }
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.getAttribute('data-category');
+      renderMenu(cat);
+    });
+  });
+  renderMenu('starters');
+
+  // reservation form alert + realtime indicator
+  const reserveForm = document.getElementById('reserveForm');
+  if(reserveForm) {
+    reserveForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert(`✨ Thank you! Your table is tentatively reserved. We'll send a confirmation shortly.`);
+      reserveForm.reset();
+    });
+  }
+  const dateInput = document.getElementById('reserveDate');
+  const timeInput = document.getElementById('reserveTime');
+  const availabilitySpan = document.getElementById('availabilityMsg');
+  function updateAvailability() { if(availabilitySpan) availabilitySpan.innerHTML = '<i class="fas fa-check-circle"></i> Selected time available — reserve now!'; }
+  if(dateInput && timeInput) {
+    dateInput.addEventListener('change', updateAvailability);
+    timeInput.addEventListener('change', updateAvailability);
+  }
+
+  // Newsletter
+  document.getElementById('subscribeBtn')?.addEventListener('click', () => {
+    const email = document.getElementById('newsEmail')?.value;
+    if(email && email.includes('@')) alert(`Thanks for subscribing, ${email}! Get 10% off on your next visit.`);
+    else alert('Please enter valid email');
+  });
+
+  // Scroll reveal animation (simple)
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section, .feature, .dish-card, .testimonial-card').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  // active nav link highlight
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(section => {
+      const top = section.offsetTop - 100;
+      if(pageYOffset >= top) current = section.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
